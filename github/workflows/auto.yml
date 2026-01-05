@@ -1,22 +1,21 @@
-name: 20s Rapid Webhook Loop
+name: 20s Simple Loop
 on:
   schedule:
-    - cron: '*/5 * * * *' # Triggers every 5 mins (failsafe)
-  workflow_dispatch:      # Manual trigger (start here)
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
 
 jobs:
-  rapid_send:
+  send:
     runs-on: ubuntu-latest
     steps:
-      - name: Send Webhook Every 20 Seconds
+      - name: Send Webhook Every 20s
         run: |
-          # Runs for 4 minutes then exits to allow next cron trigger
           end=$((SECONDS+240))
           while [ $SECONDS -lt $end ]; do
             curl -H "Content-Type: application/json" \
                  -X POST \
-                 -d '{"username": "Rapid Notify Bot", "content": "Automated Status Sync: Active [20s Interval]"}' \
-                 https://discord.com/api/webhooks/1457550188532072580/j2APPbS-reoGWi349hAQ9jHGs_sBFxsKeVQDfRBqSLSBKHdPIl_fkEp-j1n-baEWOdcv
-            echo "Sent at $(date). Waiting 20s..."
+                 -d '{"username": "Auto-Bot-2026", "content": "Automated 20s Update: Still working!"}' \
+                 "https://discord.com/api/webhooks/1457550188532072580/j2APPbS-reoGWi349hAQ9jHGs_sBFxsKeVQDfRBqSLSBKHdPIl_fkEp-j1n-baEWOdcv"
+            echo "Sent. Waiting 20s..."
             sleep 20
           done
